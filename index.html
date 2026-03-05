@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catabloost — Simple Websites for Local Businesses</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --gray-dark: #333333;
+      --gray-mid: #666666;
+      --gray-light: #f5f5f5;
+      --white: #ffffff;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --border: #e5e7eb;
+      --radius: 10px;
+      --max: 760px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    nav a.nav-cta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 7px 16px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a.nav-cta:hover {
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* HERO */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+      background: var(--white);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray-mid);
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+    .hero a.btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .hero a.btn:hover {
+      background: #1d4ed8;
+      text-decoration: none;
+    }
+
+    /* SECTION HEADINGS */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .section-intro {
+      font-size: 1rem;
+      color: var(--gray-mid);
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    /* PROBLEM */
+    .problem-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+    .problem-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--gray-light);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: var(--gray-dark);
+    }
+    .problem-list li::before {
+      content: "✗";
+      color: #dc2626;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* WHAT WE DO */
+    .benefit-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .benefit-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .turnaround {
+      margin-top: 28px;
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 6px;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      gap: 20px;
+      counter-reset: steps;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+    .step-body span {
+      font-size: 0.9rem;
+      color: var(--gray-mid);
+    }
+    .how-footer {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: var(--gray-mid);
+      font-style: italic;
+    }
+
+    /* EXAMPLES */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .demo-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .demo-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(37,99,235,0.08);
+    }
+    .demo-card .biz-name {
+      font-weight: 700;
+      color: var(--black);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .demo-card a {
+      font-size: 0.83rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    /* PRICING */
+    .pricing-card {
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      display: grid;
+      gap: 14px;
+    }
+    .pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .pricing-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pricing-row .label { color: var(--gray-mid); }
+    .pricing-row .value { font-weight: 600; color: var(--black); }
+
+    /* ABOUT */
+    .about-text {
+      font-size: 1rem;
+      color: var(--gray-mid);
+      max-width: 560px;
+    }
+
+    /* CONTACT */
+    .contact-block {
+      background: var(--accent-light);
+      border: 1.5px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: inline-block;
+    }
+    .contact-block p {
+      font-size: 0.95rem;
+      color: var(--gray-mid);
+      margin-bottom: 10px;
+    }
+    .contact-block a {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    footer .footer-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    footer .footer-logo span { color: var(--accent); }
+    footer p {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      section { padding: 56px 0; }
+      .hero { padding: 64px 0 56px; }
+      .pricing-card { padding: 24px 20px; }
+      .contact-block { padding: 22px 20px; }
+      .demo-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Cata<span>bloost</span></div>
+    <a href="mailto:hello@catabloost.com" class="nav-cta">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Helping great local businesses<br>get discovered online.</h1>
+      <p>Many amazing restaurants, cafés, laundromats and neighborhood shops rely only on Google Maps or delivery apps. Catabloost helps them become more visible online with simple, effective websites that customers can easily find.</p>
+      <a href="mailto:hello@catabloost.com" class="btn">See what we can do for you</a>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section>
+    <div class="container">
+      <div class="section-label">The Problem</div>
+      <h2>Many great businesses are digitally invisible.</h2>
+      <p class="section-intro">Being loved by your regulars is a great start. But without a website, you're missing the customers who haven't found you yet.</p>
+      <ul class="problem-list">
+        <li>New customers struggle to find basic information like hours, location, or your menu</li>
+        <li>People rely on delivery platforms instead of visiting or ordering directly</li>
+        <li>Businesses lose meaningful revenue to platform fees and commissions</li>
+        <li>The business misses opportunities to grow its customer base</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section>
+    <div class="container">
+      <div class="section-label">What We Do</div>
+      <h2>Simple websites that work.</h2>
+      <p class="section-intro">Catabloost builds clean, fast, mobile-friendly websites tailored to local businesses.</p>
+      <ul class="benefit-list">
+        <li>Get discovered more easily on Google</li>
+        <li>Show your menu, hours, and location clearly</li>
+        <li>Allow customers to call or order directly</li>
+        <li>Build a stronger digital presence you actually own</li>
+      </ul>
+      <div class="turnaround">⚡ Websites are typically live within 24–48 hours.</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="container">
+      <div class="section-label">How It Works</div>
+      <h2>Three steps, no guesswork.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>We build a free demo for your business.</strong>
+            <span>No commitment needed — just see what it could look like.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>If you like it, we make it your official site.</strong>
+            <span>We refine it together until it feels right.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>We connect it to your domain and launch it.</strong>
+            <span>You own everything — the domain, the hosting, the site.</span>
+          </div>
+        </div>
+      </div>
+      <p class="how-footer">Simple, fast, and affordable.</p>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section>
+    <div class="container">
+      <div class="section-label">Examples</div>
+      <h2>Recent demos.</h2>
+      <p class="section-intro">These are concept previews we've built for local businesses in Brooklyn.</p>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="biz-name">Ace's Pizza</div>
+          <a href="https://demo.catabloost.com/aces-pizza" target="_blank" rel="noopener">demo.catabloost.com/aces-pizza</a>
+        </div>
+        <div class="demo-card">
+          <div class="biz-name">Chiko</div>
+          <a href="https://demo.catabloost.com/chiko" target="_blank" rel="noopener">demo.catabloost.com/chiko</a>
+        </div>
+        <div class="demo-card">
+          <div class="biz-name">Align Coffee / Crepe Master</div>
+          <a href="https://demo.catabloost.com/align-coffee" target="_blank" rel="noopener">demo.catabloost.com/align-coffee</a>
+        </div>
+        <div class="demo-card">
+          <div class="biz-name">3 Times</div>
+          <a href="https://demo.catabloost.com/3-times" target="_blank" rel="noopener">demo.catabloost.com/3-times</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section>
+    <div class="container">
+      <div class="section-label">Pricing</div>
+      <h2>Straightforward pricing.</h2>
+      <p class="section-intro">No surprises, no subscriptions. You pay once and you own it.</p>
+      <div class="pricing-card">
+        <div class="pricing-row">
+          <span class="label">Simple website</span>
+          <span class="value">$300 – $500</span>
+        </div>
+        <div class="pricing-row">
+          <span class="label">Launch time</span>
+          <span class="value">24 – 48 hours</span>
+        </div>
+        <div class="pricing-row">
+          <span class="label">Domain &amp; hosting</span>
+          <span class="value">You own it</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="container">
+      <div class="section-label">About</div>
+      <h2>A small project with a simple goal.</h2>
+      <p class="about-text">Catabloost is a Brooklyn-based project focused on helping great neighborhood businesses improve their online visibility and reach more customers. Built by a Williamsburg resident who enjoys supporting local spots.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2>Interested? Let's talk.</h2>
+      <div class="contact-block">
+        <p>Reach out — we'll build a free demo for your business, no strings attached.</p>
+        <a href="mailto:hello@catabloost.com">hello@catabloost.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Cata<span>bloost</span></div>
+    <p>Demo websites are concept previews created by Catabloost and are not official websites of the businesses shown. All business names, logos, and marks are property of their respective owners.</p>
+  </footer>
+
+</body>
+</html>
